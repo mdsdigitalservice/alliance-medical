@@ -1,5 +1,6 @@
 // Componentes de interface: funções puras que devolvem HTML. `r` = prefixo relativo até a raiz
 // ('' na home, '../' nas páginas de produto) para que o site abra também por duplo clique.
+import { readFileSync } from 'node:fs';
 import { site, whatsappLink } from '../content/site.mjs';
 import { utilityLinks, specialties, solutionsMenu } from '../content/nav.mjs';
 import { products } from '../content/products.mjs';
@@ -18,20 +19,22 @@ export const button = ({ href, label, variant = 'primary', icon = 'arrow', exter
 export const waButton = (label = 'Falar com um especialista', text, variant = 'primary') =>
   button({ href: whatsappLink(text), label, variant, icon: 'wa', external: true });
 
-const sc = {
-  solucoes: '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><path d="M8 27h16"/>',
-  servicos: '<path d="M21 4a6.5 6.5 0 0 0-6 8.8L5 23l4 4 10.2-10A6.5 6.5 0 0 0 28 11l-4 3-3.5-.5L20 10l3-4a6.5 6.5 0 0 0-2-2z"/>',
-  especialidades: '<path d="M9 4v8a5 5 0 0 0 10 0V4M9 4H7m12 0h2"/><path d="M14 17v3a6 6 0 0 0 12 0v-3"/><circle cx="26" cy="15" r="2.5"/>',
-  suporte: '<circle cx="16" cy="13" r="5"/><path d="M6 28c0-5 4-8 10-8s10 3 10 8M9 13a7 7 0 0 1 14 0"/>'
+// Ícones oficiais (src/content/icons/*.svg), inline para herdar a cor do texto no hover/ativo.
+const iconDir = new URL('../content/icons/', import.meta.url);
+const scIcon = (k) => {
+  const svg = readFileSync(new URL(`${k}.svg`, iconDir), 'utf8')
+    .replace(/\sstyle="[^"]*"/g, '')
+    .replace(/\s(id|data-name)="[^"]*"/g, '')
+    .replace('<svg ', '<svg class="sc__ico" aria-hidden="true" focusable="false" fill="currentColor" ');
+  return svg;
 };
-const scIcon = (k) => `<svg class="sc__ico" viewBox="0 0 32 32" width="31" height="31" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${sc[k]}</svg>`;
 const chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const searchIco = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
 
-export function header(r) {
+export function header(r, current = '') {
   const home = `${r}index.html`;
   const link = (it) => {
-    if (it.local) return `<a href="${r}${it.local}">${esc(it.label)}</a>`;
+    if (it.local) return `<a href="${r}${it.local}"${it.local === 'index.html' && current === 'home' ? ' aria-current="page"' : ''}>${esc(it.label)}</a>`;
     if (it.product) return `<a href="${r}produtos/${it.product}.html">${esc(it.label)}</a>`;
     return `<a href="${esc(it.href)}" target="_blank" rel="noopener">${esc(it.label)}</a>`;
   };
@@ -133,7 +136,7 @@ export function layout({ title, description, r, body, bodyClass = '', isHome = f
 </head>
 <body class="${bodyClass}">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-${header(r)}
+${header(r, bodyClass.includes('home') ? 'home' : '')}
 <main id="conteudo">
 ${body}
 </main>

@@ -293,7 +293,7 @@ a:hover > .link .ico, .link:hover .ico { transform: translateX(4px); }
   .catalog-search { display: none; order: 6; width: 100%; margin-bottom: 4px; }
   .ah.is-search .catalog-search { display: flex; }
   .sc { padding: 10px 2px 9px; font-size: .84rem; gap: 4px; }
-  .sc__ico { width: 26px; height: 26px; }
+  .sc__ico { width: auto; height: 26px; }
   .spec__menu { left: auto; right: 0; transform: none; }
   .mega__in { grid-template-columns: 1fr; }
   .mega__groups { display: flex; gap: 8px; padding: 12px 0 0; }
@@ -311,7 +311,7 @@ a:hover > .link .ico, .link:hover .ico { transform: translateX(4px); }
   .shortcuts { width: 100%; padding: 0 6px; align-items: stretch; }
   .sc { touch-action: manipulation; padding: 8px 2px 8px; gap: 3px; font-size: .72rem; font-weight: 600; letter-spacing: .01em; min-height: 62px; justify-content: center; color: #6a7686; }
   .sc::after { display: none; }
-  .sc__ico { width: 24px; height: 24px; padding: 4px 14px; box-sizing: content-box; border-radius: 999px; transition: background .25s var(--ease), color .25s, transform .2s var(--ease); }
+  .sc__ico { width: auto; height: 24px; max-width: 28px; padding: 4px 14px; box-sizing: content-box; border-radius: 999px; transition: background .25s var(--ease), color .25s, transform .2s var(--ease); }
   .sc:active .sc__ico { transform: scale(.9); }
   .sc:hover { color: #6a7686; }
   .sc[aria-expanded='true'], .sc[aria-current='true'] { color: var(--blue-d); }
@@ -319,7 +319,7 @@ a:hover > .link .ico, .link:hover .ico { transform: translateX(4px); }
   .mega { top: auto; bottom: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow-y: auto; border-radius: 22px 22px 0 0; border-bottom: 0; box-shadow: 0 -24px 40px -26px rgba(6, 17, 31, .45); animation: sheet .3s var(--ease); }
   .mega__in { padding-bottom: 18px; }
   .spec__menu { top: auto; bottom: calc(100% + 6px); left: 50%; right: auto; transform: translateX(-50%); border-radius: 16px; border-top-width: 1px; min-width: 230px; }
-    .product   .stickybar { bottom: calc(62px + env(safe-area-inset-bottom)); padding-bottom: 10px; z-index: 64; }
+  .stickybar { bottom: calc(62px + env(safe-area-inset-bottom)); padding-bottom: 10px; z-index: 64; }
   .product { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
   .hero__in { grid-template-columns: 1fr; padding-top: 32px; }
   .hero__visual { width: min(100%, 520px); margin: 0 auto; }
@@ -358,8 +358,24 @@ a:hover > .link .ico, .link:hover .ico { transform: translateX(4px); }
   .stickybar .btn { min-height: 46px; padding: 0 18px; font-size: .92rem; }
 }
 
-@media (max-width: 960px) { .ah:has(.mega:not([hidden])) + 
 .wa-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 600; transition: transform .25s var(--ease), filter .25s; }
 .footer a.wa-btn:hover { color: #fff; transform: translateY(-2px); filter: brightness(1.05); }
 .wa-btn .ico { width: 22px; height: 22px; }
 @media (max-width: 960px) { .wa-btn { display: none; } }
+
+/* ---------- Cabeçalho desktop (referência do cliente) ---------- */
+.sc__ico { display: block; flex: none; }
+@media (min-width: 961px) {
+  .sc__ico { height: 34px; width: auto; max-width: 40px; }
+  .masthead { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(24px, 4vw, 64px); min-height: 84px; }
+  .brand { margin: 0; }
+  .utility { justify-self: center; gap: clamp(14px, 1.6vw, 24px); }
+  .utility a { font-size: .9rem; color: #3b4a5a; }
+  .utility a[aria-current='page'] { font-weight: 700; color: var(--ink); }
+  .catalog-search { width: clamp(280px, 25vw, 340px); height: 40px; border: 1px solid #5b6877; padding: 0 14px; }
+  .catalog-search input { font-size: .82rem; }
+  .band { border-top: 1px solid #ececec; border-bottom: 1px solid #ececec; }
+  .shortcuts { max-width: 1100px; }
+  .sc { padding: 28px 8px 26px; gap: 14px; font-size: 1.02rem; font-weight: 400; color: #555f6b; }
+  .sc::after { left: 28%; right: 28%; }
+}
