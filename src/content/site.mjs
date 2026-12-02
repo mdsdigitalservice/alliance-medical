@@ -3,6 +3,8 @@
 export const site = {
   name: 'Alliance Medical',
   productionUrl: 'https://alliancemedical.med.br',
+  // URL pública desta versão (usada em og:url/og:image; precisa ser absoluta para o WhatsApp)
+  publicUrl: 'https://mdsdigitalservice.github.io/alliance-medical/',
   title: 'Alliance Medical | Distribuidor autorizado GE HealthCare em MT e Norte',
   description:
     'Distribuidor autorizado GE HealthCare em MT, AC, RO, AM, RR, PA e AP. Ultrassom e diagnóstico por imagem para clínicas e hospitais.',

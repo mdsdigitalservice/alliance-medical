@@ -101,6 +101,8 @@ export function productPage(p) {
     description: p.summary,
     r,
     bodyClass: 'product',
+    path: `produtos/${p.slug}.html`,
+    ogImage: `images/og-${p.slug}.jpg`,
     body
   });
 }

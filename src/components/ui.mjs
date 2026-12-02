@@ -117,7 +117,8 @@ export function footer(r) {
 </footer>`;
 }
 
-export function layout({ title, description, r, body, bodyClass = '', isHome = false, extra = '' }) {
+export function layout({ title, description, r, body, bodyClass = '', isHome = false, extra = '', path = '', ogImage = 'images/og-home.jpg' }) {
+  const abs = (p) => site.publicUrl + p;
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -127,6 +128,19 @@ export function layout({ title, description, r, body, bodyClass = '', isHome = f
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3474c2">
+<link rel="canonical" href="${esc(abs(path))}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Alliance Medical">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(abs(path))}">
+<meta property="og:image" content="${esc(abs(ogImage))}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(abs(ogImage))}">
 <link rel="icon" href="${r}images/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="${r}images/brand/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${r}images/brand/apple-touch-icon.png">

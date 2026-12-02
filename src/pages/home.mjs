@@ -159,6 +159,7 @@ export function homePage() {
     description: site.description,
     r,
     isHome: true,
+    path: '',
     bodyClass: 'home',
     body: [hero(), solutions(), featured(), about(), services(), contact()].join('\n')
   });
