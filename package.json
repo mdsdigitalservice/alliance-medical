@@ -1,0 +1,13 @@
+{
+  "name": "alliance-medical-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prévia visual da reformulação do site da Alliance Medical (home + 3 produtos). Sem dependências.",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node serve.mjs",
+    "check": "node build.mjs && node scripts/check-links.mjs",
+    "shots": "node scripts/screenshots.mjs"
+  }
+}
