@@ -12,12 +12,20 @@
     btn.setAttribute('aria-expanded', String(open));
     panel.hidden = !open;
   };
-  const closePanels = () => { toggle(solBtn, mega, false); toggle(specBtn, specMenu, false); };
+  const scrim = $('#scrim');
+  const isMobile = matchMedia('(max-width: 960px)');
+  const syncSheet = () => {
+    const open = !mega.hidden && isMobile.matches;
+    scrim.hidden = !open;
+    document.body.classList.toggle('no-scroll', open);
+  };
+  const closePanels = () => { toggle(solBtn, mega, false); toggle(specBtn, specMenu, false); syncSheet(); };
 
   solBtn.addEventListener('click', () => {
     const open = mega.hidden;
     closePanels();
     toggle(solBtn, mega, open);
+    syncSheet();
   });
   specBtn.addEventListener('click', () => {
     const open = specMenu.hidden;
@@ -43,6 +51,9 @@
   });
 
   document.addEventListener('click', (e) => { if (!e.target.closest('.band, .mega')) closePanels(); });
+  scrim.addEventListener('click', closePanels);
+  $('.mega__close').addEventListener('click', closePanels);
+  isMobile.addEventListener('change', syncSheet);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     closePanels(); setMenu(false); setSearch(false); results.hidden = true;
@@ -81,7 +92,10 @@
   document.addEventListener('click', (e) => { if (!e.target.closest('.catalog-search')) results.hidden = true; });
 
   // Sombra na faixa de atalhos quando ela gruda no topo
-  const onScroll = () => ah.classList.toggle('is-stuck', band.getBoundingClientRect().top <= 0);
+  const onScroll = () => {
+    ah.classList.toggle('is-stuck', band.getBoundingClientRect().top <= 0);
+    ah.classList.toggle('is-scrolled', scrollY > 8);
+  };
   onScroll();
   addEventListener('scroll', onScroll, { passive: true });
 

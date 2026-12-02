@@ -59,6 +59,7 @@ export function header(r, current = '') {
     <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="utility" aria-label="Abrir menu"><span></span><span></span></button>
   </div>
 
+  <div class="scrim" id="scrim" hidden></div>
   <div class="band">
     <nav class="shortcuts wrap" aria-label="Navegação por assunto">
       <button class="sc sc--btn" type="button" id="sol-btn" aria-expanded="false" aria-controls="mega">${scIcon('solucoes')}<span>Soluções</span></button>
@@ -70,6 +71,7 @@ export function header(r, current = '') {
       <a class="sc" href="${home}#contato">${scIcon('suporte')}<span>Suporte</span></a>
     </nav>
     <div class="mega" id="mega" hidden>
+      <div class="mega__top"><span class="mega__handle" aria-hidden="true"></span><strong>Soluções</strong><button class="mega__close" type="button" aria-label="Fechar">×</button></div>
       <div class="mega__in wrap">
         <ul class="mega__groups" role="tablist" aria-label="Categorias">
           ${solutionsMenu.map((g, i) => `<li><button type="button" role="tab" class="mega__group" data-g="${i}" aria-selected="${i === 0}">${esc(g.label)}${chev}</button></li>`).join('')}
