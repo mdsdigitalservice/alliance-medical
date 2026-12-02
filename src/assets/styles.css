@@ -379,3 +379,5 @@ a:hover > .link .ico, .link:hover .ico { transform: translateX(4px); }
   .sc { padding: 28px 8px 26px; gap: 14px; font-size: 1.02rem; font-weight: 400; color: #555f6b; }
   .sc::after { left: 28%; right: 28%; }
 }
+
+h1, .hero h1, .pdp h1 { color: #3474C2; }
