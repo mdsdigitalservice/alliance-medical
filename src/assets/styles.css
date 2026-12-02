@@ -413,3 +413,6 @@ h1, .hero h1, .pdp h1 { color: #54595f; }
   .mega__items a:hover { transform: none; }
   .mega__items a:active { background: var(--mist); }
 }
+
+/* Menu com fundo 100% opaco (sem transparência) */
+.ah.is-stuck .band, .ah.is-scrolled .masthead, .band { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
