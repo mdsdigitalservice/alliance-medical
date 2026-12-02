@@ -3,7 +3,8 @@
   --blue: #3474c2;
   --blue-d: #245a9c;
   --blue-l: #7fb0ea;
-  --ink: #06111f;
+  --ink: #54595f;
+  --night: #06111f;
   --navy: #0a2038;
   --text: #1b2838;
   --muted: #566679;
@@ -28,7 +29,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 .wrap { width: min(1220px, 100% - var(--gutter) * 2); margin-inline: auto; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 100; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--night); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 100; }
 .skip:focus { left: 8px; }
 .ico { width: 1.15em; height: 1.15em; flex: none; }
 
@@ -125,7 +126,7 @@ a:hover > .link .ico, .link:hover .ico { transform: translateX(4px); }
 .chip--a { left: -2%; bottom: 14%; }
 .chip--b { right: 0; top: 8%; }
 
-.facts { background: var(--ink); color: #fff; }
+.facts { background: var(--night); color: #fff; }
 .facts__in { display: grid; grid-template-columns: repeat(4, 1fr); }
 .facts li { padding: 26px 24px; border-left: 1px solid rgba(255, 255, 255, .1); display: flex; flex-direction: column; gap: 4px; }
 .facts li:first-child { border-left: 0; padding-left: 0; }
@@ -204,7 +205,7 @@ a:hover > .link .ico, .link:hover .ico { transform: translateX(4px); }
 .cta--slim { padding: clamp(56px, 7vw, 88px) 0; }
 
 /* ---------- Rodapé ---------- */
-.footer { background: var(--ink); color: #9fb1c6; padding-top: clamp(56px, 7vw, 88px); font-size: 1rem; }
+.footer { background: var(--night); color: #9fb1c6; padding-top: clamp(56px, 7vw, 88px); font-size: 1rem; }
 .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 40px; }
 .footer__brand img { width: 220px; margin-bottom: 20px; }
 .footer__brand p { max-width: 34ch; }
