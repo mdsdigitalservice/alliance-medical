@@ -127,7 +127,9 @@ export function layout({ title, description, r, body, bodyClass = '', isHome = f
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3474c2">
-<link rel="icon" href="${r}images/brand/alliance-medical.svg" type="image/svg+xml">
+<link rel="icon" href="${r}images/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="${r}images/brand/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="${r}images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
