@@ -76,7 +76,7 @@ export function header(r) {
     </div>
   </div>
 </header>
-<a class="wa-float" href="${esc(whatsappLink())}" target="_blank" rel="noopener" aria-label="Falar com um especialista no WhatsApp">${wa}</a>`;
+`;
 }
 
 export function footer(r) {
@@ -87,6 +87,7 @@ export function footer(r) {
     <div class="footer__brand">
       <img src="${r}images/brand/alliance-medical-branco.svg" alt="Alliance Medical" width="575" height="134" loading="lazy">
       <p>Distribuidor autorizado GE HealthCare em MT, AC, RO, AM, RR, PA e AP.</p>
+      <a class="wa-btn" href="${esc(whatsappLink())}" target="_blank" rel="noopener">${wa}<span>Falar no WhatsApp</span></a>
       <ul class="social">${site.social.map((s) => `<li><a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>
     </div>
     <div>
